@@ -25,6 +25,9 @@ def main() -> None:
     text = CARD + "\n"
     assert 600 <= len(text) <= 950, len(text)
     assert text.strip()
+    # Card structure guard: title, ingredients, steps and pro tip present.
+    for marker in ("NEED:", "SAUCE:", "1.", "4.", "PRO TIP:"):
+        assert marker in CARD, marker
     output = Path("/output/entry.txt")
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("w", encoding="utf-8", newline="\n") as fh:
